@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fit3 Hebrew Keyboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background: #10151e;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: #63d9c0; }
+.subtitle { color: #aab5c5; }
+textarea {
+  width: 100%;
+  max-width: 480px;
+  height: 110px;
+  padding: 15px;
+  border-radius: 14px;
+  background: #202a38;
+  color: white;
+  border: 1px solid #405064;
+  font-size: 22px;
+  direction: rtl;
+  resize: vertical;
+}
+.keyboard {
+  max-width: 480px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 5px;
+  font-size: 23px;
+  background: #29394b;
+  color: white;
+  cursor: pointer;
+}
+button:active { background: #477d82; }
+.special {
+  background: #176b65;
+  font-size: 16px;
+}
+.actions {
+  max-width: 480px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
+}
+.actions button { flex: 1; }
+</style>
+</head>
+<body>
+
+<h1>⌨️ Fit3 Hebrew</h1>
+<p class="subtitle">המקלדת העברית שלנו</p>
+
+<textarea id="message" placeholder="כתוב כאן הודעה..."></textarea>
+
+<div class="keyboard" id="keyboard"></div>
+
+<div class="actions">
+  <button class="special" onclick="erase()">⌫ מחיקה</button>
+  <button class="special" onclick="add(' ')">רווח</button>
+  <button class="special" onclick="add('\n')">שורה חדשה</button>
+</div>
+
+<div class="actions" style="margin-top:10px">
+  <button class="special" onclick="add('.')">.</button>
+  <button class="special" onclick="add('?')">?</button>
+  <button class="special" onclick="add('!')">!</button>
+  <button class="special" onclick="copyText()">העתק</button>
+</div>
+
+<p id="status"></p>
+
+<script>
+const letters = [
+  'ק','ר','א','ט','ו',
+  'ן','ם','פ','ש','ד',
+  'ג','כ','ע','י','ח',
+  'ל','ך','ף','ז','ס',
+  'ב','ה','נ','מ','צ','ת'
+];
+
+const keyboard = document.getElementById('keyboard');
+
+letters.forEach(letter => {
+  const button = document.createElement('button');
+  button.textContent = letter;
+  button.onclick = () => add(letter);
+  keyboard.appendChild(button);
+});
+
+function add(value) {
+  const input = document.getElementById('message');
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+
+  input.setRangeText(value, start, end, 'end');
+  input.focus();
+}
+
+function erase() {
+  const input = document.getElementById('message');
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+
+  if (start !== end) {
+    input.setRangeText('', start, end, 'end');
+  } else if (start > 0) {
+    input.setRangeText('', start - 1, start, 'end');
+  }
+
+  input.focus();
+}
+
+async function copyText() {
+  const input = document.getElementById('message');
+
+  try {
+    await navigator.clipboard.writeText(input.value);
+    document.getElementById('status').textContent =
+      'ההודעה הועתקה בהצלחה!';
+  } catch {
+    input.select();
+    document.getElementById('status').textContent =
+      'סמן והעתק את הטקסט.';
+  }
+}
+</script>
+
+</body>
+</html>
