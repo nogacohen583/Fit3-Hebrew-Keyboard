@@ -3,254 +3,134 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fit3 Hebrew Keyboard</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 25px 15px;
-  background: #10151e;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-h1 { color: #63d9c0; }
-.subtitle { color: #aab5c5; }
-textarea {
-  width: 100%;
-  max-width: 480px;
-  height: 110px;
-  padding: 15px;
-  border-radius: 14px;
-  background: #202a38;
-  color: white;
-  border: 1px solid #405064;
-  font-size: 22px;
-  direction: rtl;
-  resize: vertical;
-}
-.keyboard {
-  max-width: 480px;
-  margin: 20px auto;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-button {
-  border: 0;
-  border-radius: 12px;
-  padding: 15px 5px;
-  font-size: 23px;
-  background: #29394b;
-  color: white;
-  cursor: pointer;
-}
-button:active { background: #477d82; }
-.special {
-  background: #176b65;
-  font-size: 16px;
-}
-.actions {
-  max-width: 480px;
-  margin: auto;
-  display: flex;
-  gap: 10px;
-}
-.actions button { flex: 1; }
-</style>
-</head>
-<body>
-
-<h1>⌨️ Fit3 Hebrew</h1>
-<p class="subtitle">המקלדת העברית שלנו</p>
-
-<textarea id="message" placeholder="כתוב כאן הודעה..."></textarea>
-
-<div class="keyboard" id="keyboard"></div>
-
-<div class="actions">
-  <button class="special" onclick="erase()">⌫ מחיקה</button>
-  <button class="special" onclick="add(' ')">רווח</button>
-  <button class="special" onclick="add('\n')">שורה חדשה</button>
-</div>
-
-<div class="actions" style="margin-top:10px">
-  <button class="special" onclick="add('.')">.</button>
-  <button class="special" onclick="add('?')">?</button>
-  <button class="special" onclick="add('!')">!</button>
-  <button class="special" onclick="copyText()">העתק</button>
-</div>
-
-<p id="status"></p>
-
-<script>
-const letters = [
-  'ק','ר','א','ט','ו',
-  'ן','ם','פ','ש','ד',
-  'ג','כ','ע','י','ח',
-  'ל','ך','ף','ז','ס',
-  'ב','ה','נ','מ','צ','ת'
-];
-
-const keyboard = document.getElementById('keyboard');
-
-letters.forEach(letter => {
-  const button = document.createElement('button');
-  button.textContent = letter;
-  button.onclick = () => add(letter);
-  keyboard.appendChild(button);
-});
-
-function add(value) {
-  const input = document.getElementById('message');
-  const start = input.selectionStart;
-  const end = input.selectionEnd;
-
-  input.setRangeText(value, start, end, 'end');
-  input.focus();
-}
-
-function erase() {
-  const input = document.getElementById('message');
-  const start = input.selectionStart;
-  const end = input.selectionEnd;
-
-  if (start !== end) {
-    input.setRangeText('', start, end, 'end');
-  } else if (start > 0) {
-    input.setRangeText('', start - 1, start, 'end');
-  }
-
-  input.focus();
-}
-
-async function copyText() {
-  const input = document.getElementById('message');
-
-  try {
-    await navigator.clipboard.writeText(input.value);
-    document.getElementById('status').textContent =
-      'ההודעה הועתקה בהצלחה!';
-  } catch {
-    input.select();
-    document.getElementById('status').textContent =
-      'סמן והעתק את הטקסט.';
-  }
-}
-</script>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fit3 Hebrew Keyboard</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  padding: 20px;
+  padding: 15px;
   background: #101820;
   color: white;
   font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
 }
+
 .app {
   width: 100%;
   max-width: 520px;
   background: #1c2935;
-  padding: 20px;
-  border-radius: 22px;
-  box-shadow: 0 12px 35px #0006;
+  padding: 18px;
+  border-radius: 20px;
 }
+
 h1 { text-align: center; font-size: 23px; }
-p { text-align: center; color: #aebdca; }
+p { text-align: center; color: #b5c4d0; }
+
 textarea {
   width: 100%;
   min-height: 110px;
-  resize: vertical;
+  padding: 13px;
   border: 2px solid #425667;
-  border-radius: 13px;
-  padding: 14px;
+  border-radius: 12px;
   background: #0e1720;
   color: white;
   font-size: 20px;
   direction: rtl;
-  outline: none;
+  resize: vertical;
 }
-textarea:focus { border-color: #58c4b5; }
-.keys {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 7px;
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 15px;
 }
+
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
 button {
+  min-width: 0;
+  flex: 1;
+  padding: 14px 2px;
   border: 0;
-  border-radius: 10px;
-  padding: 13px 3px;
-  font-size: 20px;
+  border-radius: 9px;
   background: #34495a;
   color: white;
+  font-size: 19px;
   cursor: pointer;
 }
-button:active { background: #58a99e; }
-.special { background: #286e70; }
+
+button:active { background: #286e70; }
+
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 9px;
+  gap: 8px;
   margin-top: 14px;
 }
-.actions button { font-size: 15px; }
+
+.actions button {
+  font-size: 15px;
+  background: #286e70;
+}
+
 #status {
-  min-height: 20px;
   text-align: center;
   color: #75d8c5;
   margin-top: 12px;
 }
 </style>
 </head>
+
 <body>
 <main class="app">
   <h1>⌚ Fit3 Hebrew Keyboard</h1>
-  <p>מקלדת עברית פשוטה</p>
+  <p>המקלדת העברית שלנו</p>
 
-  <textarea id="message" placeholder="ההודעה שלך תופיע כאן..."></textarea>
+  <textarea id="message" placeholder="כתוב כאן הודעה..."></textarea>
 
-  <div class="keys" id="keys"></div>
+  <div class="keyboard" id="keyboard"></div>
 
   <div class="actions">
-    <button class="special" onclick="insertText(' ')">רווח</button>
-    <button class="special" onclick="backspace()">⌫ מחיקה</button>
+    <button onclick="insertText(' ')">רווח</button>
+    <button onclick="backspace()">⌫ מחיקה</button>
     <button onclick="insertText('\n')">שורה חדשה</button>
     <button onclick="clearText()">נקה הכול</button>
-    <button class="special" onclick="copyText()">העתק הודעה</button>
+    <button onclick="copyText()">העתק הודעה</button>
   </div>
 
   <div id="status"></div>
 </main>
 
 <script>
-const letters = [
-  'פ','ם','ן','ו','ט','א',
-  'ר','ק','ף','ך','ל','ח',
-  'י','ע','כ','ג','ד','ש',
-  'ז','ס','ב','ה','נ','מ','צ','ת'
+const rows = [
+  ['ק','ר','א','ט','ו','ן','ם','פ'],
+  ['ש','ד','ג','כ','ע','י','ח','ל','ך','ף'],
+  ['ז','ס','ב','ה','נ','מ','צ','ת']
 ];
 
-const keys = document.getElementById('keys');
+const keyboard = document.getElementById('keyboard');
 const input = document.getElementById('message');
 
-letters.forEach(letter => {
-  const button = document.createElement('button');
-  button.textContent = letter;
-  button.onclick = () => insertText(letter);
-  keys.appendChild(button);
+rows.forEach(row => {
+  const rowElement = document.createElement('div');
+  rowElement.className = 'key-row';
+
+  row.forEach(letter => {
+    const button = document.createElement('button');
+    button.textContent = letter;
+    button.onclick = () => insertText(letter);
+    rowElement.appendChild(button);
+  });
+
+  keyboard.appendChild(rowElement);
 });
 
 function insertText(text) {
@@ -263,11 +143,13 @@ function insertText(text) {
 function backspace() {
   const start = input.selectionStart;
   const end = input.selectionEnd;
+
   if (start === end && start > 0) {
     input.setRangeText('', start - 1, end, 'end');
   } else {
     input.setRangeText('', start, end, 'end');
   }
+
   input.focus();
 }
 
@@ -282,7 +164,8 @@ async function copyText() {
     document.getElementById('status').textContent = 'ההודעה הועתקה!';
   } catch {
     input.select();
-    document.getElementById('status').textContent = 'סמן את הטקסט והעתק ידנית.';
+    document.getElementById('status').textContent =
+      'סמן את הטקסט והעתק ידנית.';
   }
 }
 </script>
