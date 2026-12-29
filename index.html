@@ -142,3 +142,149 @@ async function copyText() {
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit3 Hebrew Keyboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: #1c2935;
+  padding: 20px;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px #0006;
+}
+h1 { text-align: center; font-size: 23px; }
+p { text-align: center; color: #aebdca; }
+textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  border: 2px solid #425667;
+  border-radius: 13px;
+  padding: 14px;
+  background: #0e1720;
+  color: white;
+  font-size: 20px;
+  direction: rtl;
+  outline: none;
+}
+textarea:focus { border-color: #58c4b5; }
+.keys {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+  margin-top: 15px;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 3px;
+  font-size: 20px;
+  background: #34495a;
+  color: white;
+  cursor: pointer;
+}
+button:active { background: #58a99e; }
+.special { background: #286e70; }
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+.actions button { font-size: 15px; }
+#status {
+  min-height: 20px;
+  text-align: center;
+  color: #75d8c5;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <h1>⌚ Fit3 Hebrew Keyboard</h1>
+  <p>מקלדת עברית פשוטה</p>
+
+  <textarea id="message" placeholder="ההודעה שלך תופיע כאן..."></textarea>
+
+  <div class="keys" id="keys"></div>
+
+  <div class="actions">
+    <button class="special" onclick="insertText(' ')">רווח</button>
+    <button class="special" onclick="backspace()">⌫ מחיקה</button>
+    <button onclick="insertText('\n')">שורה חדשה</button>
+    <button onclick="clearText()">נקה הכול</button>
+    <button class="special" onclick="copyText()">העתק הודעה</button>
+  </div>
+
+  <div id="status"></div>
+</main>
+
+<script>
+const letters = [
+  'פ','ם','ן','ו','ט','א',
+  'ר','ק','ף','ך','ל','ח',
+  'י','ע','כ','ג','ד','ש',
+  'ז','ס','ב','ה','נ','מ','צ','ת'
+];
+
+const keys = document.getElementById('keys');
+const input = document.getElementById('message');
+
+letters.forEach(letter => {
+  const button = document.createElement('button');
+  button.textContent = letter;
+  button.onclick = () => insertText(letter);
+  keys.appendChild(button);
+});
+
+function insertText(text) {
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  input.setRangeText(text, start, end, 'end');
+  input.focus();
+}
+
+function backspace() {
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  if (start === end && start > 0) {
+    input.setRangeText('', start - 1, end, 'end');
+  } else {
+    input.setRangeText('', start, end, 'end');
+  }
+  input.focus();
+}
+
+function clearText() {
+  input.value = '';
+  input.focus();
+}
+
+async function copyText() {
+  try {
+    await navigator.clipboard.writeText(input.value);
+    document.getElementById('status').textContent = 'ההודעה הועתקה!';
+  } catch {
+    input.select();
+    document.getElementById('status').textContent = 'סמן את הטקסט והעתק ידנית.';
+  }
+}
+</script>
+</body>
+</html>
